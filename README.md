@@ -1,61 +1,19 @@
 # BC ControlAddIn Typescript Template
+
 This is a typescript template to be integrated in Business Central as a ControlAddIn.
 The bundled build result is the javascript source that can be used by BC.
 
 ## How to use the template
+
 1. Clone this Repository
 2. Open a Terminal in the root of the Project and execute `npm install` (requires NodeJS to be installed).
-3. In the Terminal run `npm run start` to run the Project or `npm run build` to just build the Project.
-4. The build result is `<projectname>.bundle.js`. You can copy this file into the BC Workspace and use it as a ControlAddIn like you normally would. There is no need for a `startup.js` file.
+3. In the Terminal run `npm run build` to build the Project. The build result is `<projectname>.bundle.js`.
+4. Copy this file into the BC Workspace and use it in your ControlAddIn as the `StartupScript`.
 
 ## How to Call Functions from AL code
-The template supports making functions public to be callable from the BC ControlAddIn. For this you need to follow these steps:
-1. Import ALHelper:
-   ```javascript
-   import ALHelper from '@floriannoever/bc-controladdin-helper';
-   ```
-2. Have a function that you want to make accessible for AL Code:
-    ```javascript
-    function someGlobalFunction() {
-        window.alert('Hello from the control add-in!');
-    }
-    ```
-3. Make that function accessible using the `ALHelper` class:
-    ```javascript
-    ALHelper.makeFunctionAccessible(someGlobalFunction);
-    ```
-4. In the ControlAddIn of your BC Project, define the Function *(Note that first letter is capital)*:
-    ```c#
-    controladdin "PTE MyControlAddIn"
-    {
-        Scripts = './addins/myproject.js';
 
-        procedure SomeGlobalFunction();
-    }
-    ```
-5. Call the procedure like you would normally do using the ControlAddIn
+See [BC ControlAddIn Helper](https://github.com/Florian-Noever/bc-controladdin-helper#how-to-call-functions-from-al-code)
 
 ## How to call an AL Event from Typescript
-The template supports calling Events that are defined in the ControlAddIn file in the BC Project. For this you need to follow these steps:
-1. Add the event you want to the ControlAddIn in your BC Project:
-    ```c#
-    controladdin "PTE MyControlAddIn"
-    {
-        Scripts = './addins/myproject.js';
 
-        event OnControlReady(Message: Text; CurrDateTime: Text);
-    }
-    ```
-2. Import ALHelper:
-   ```javascript
-   import ALHelper from '@floriannoever/bc-controladdin-helper';
-   ```
-3. Invoke the event in your Project:
-    ```javascript
-    const datetime = new Date(Date.now());
-    ALHelper.invokeEvent('OnControlReady', 'Control Ready Event. Time: ', datetime.toLocaleTimeString());
-
-    // or skipping event if BC Environment is busy (operation is running)
-    ALHelper.invokeEventSkipBusy('OnControlReady', 'Control Ready Event. Time: ', datetime.toLocaleTimeString());
-    ```
-    *Note that the First parameter of the `invokeEvent` function is the name of the Event in your BC Project. All other parameters are the variables you want to call the event in BC with `invokeEvent('name', param1, param2)`. If you have your data in form of an array just use the spread operator `invokeEvent('name', ...yourarray)`*
+See [BC ControlAddIn Helper](https://github.com/Florian-Noever/bc-controladdin-helper#how-to-call-an-al-event-from-typescript)
