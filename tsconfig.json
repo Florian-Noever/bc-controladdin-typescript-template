@@ -1,21 +1,11 @@
 {
-  "compilerOptions": {
-    "target": "esnext",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": false,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "outDir": "./dist",
-  },
-  "include": ["src"],
-  "exclude": ["node_modules", "build", "dist", ".vscode", ".github"]
+    "extends": "@floriannoever/bc-controladdin-config-ts/tsconfig.json",
+    "compilerOptions": {
+        "types": [
+            "@floriannoever/bc-controladdin-config-ts"
+        ]
+    },
+    "include": [
+        "src"
+    ]
 }
